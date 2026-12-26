@@ -14,5 +14,5 @@ if(q.includes('project'))return 'Projects: Student Management System, AI Chatbot
 if(q.includes('job')||q.includes('hire'))return 'Balasubramani is an immediate joiner looking for Full Stack Developer fresher roles.';
 if(q.includes('hello')||q.includes('hi'))return 'Hello! How can I help you?';
 return 'I am a small demo AI. Try asking about Python, Django, React, projects or Balasubramani.'}
-document.getElementById('f').onsubmit=e=>{e.preventDefault();let v=document.getElementById('i').value.trim();if(!v)return;add(v,'user');document.getElementById('i').value='';setTimeout(()=>add(reply(v),'bot'),400)}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();let v=document.getElementById('i').value.trim();if(!v)return;add(v,'user');document.getElementById('i').value='';fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:v})}).then(r=>r.json()).then(d=>add(d.text||reply(v),'bot')).catch(()=>add(reply(v),'bot'))}
 </script></body></html>
