@@ -2,6 +2,10 @@
 const chat=document.getElementById('chat');
 function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 function reply(q){q=q.toLowerCase();
+if(q.includes('enna panra'))return 'Naan unakku help panna ready pa. Python, Django, React pathi kelu.';
+if(q.includes('code'))return 'Code example: print("Hello") - idhu Python code.';
+if(q.includes('enna enna')||q.includes('pannuva'))return 'Naan Python, Django, React, projects, Balasubramani pathi solluven pa.';
+if(q.includes('tamil'))return 'Aama pa, Tanglish-layum pesuven.';
 if(q.includes('balasubramani')||q.includes('who are you'))return 'Balasubramani D is a Full Stack Developer fresher skilled in Python, Django, React.js and MySQL, open to work in Chennai and Bengaluru.';
 if(q.includes('python'))return 'Python is a programming language used for web development, AI and automation.';
 if(q.includes('django'))return 'Django is a Python web framework for building secure and fast websites.';
