@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bala AI</title><style>body{margin:0;font-family:Arial;background:#050b18;color:#fff}header{padding:20px;text-align:center;background:#0b1a33}h1{color:#d4af37}#chat{max-width:700px;margin:auto;padding:20px;height:65vh;overflow:auto}.msg{padding:12px;margin:10px;border-radius:14px;max-width:80%}.bot{background:#122a4a}.user{background:#b8912f;margin-left:auto}form{display:flex;max-width:700px;margin:auto;padding:10px;gap:10px}input{flex:1;padding:14px;border-radius:10px;border:0}button{padding:14px 20px;border:0;border-radius:10px;background:#d4af37;font-weight:bold}</style></head><body><header><h1>Bala AI</h1><p>Ask me about Balasubramani, Python, Django, React</p></header><div id="chat"><div class="msg bot">Hi! I am Bala AI. Ask me anything.</div></div><form id="f"><input id="i" placeholder="Type your question..."><button>Send</button></form><script>
+const chat=document.getElementById('chat');
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function reply(q){q=q.toLowerCase();
+if(q.includes('balasubramani')||q.includes('who are you'))return 'Balasubramani D is a Full Stack Developer fresher skilled in Python, Django, React.js and MySQL, open to work in Chennai and Bengaluru.';
+if(q.includes('python'))return 'Python is a programming language used for web development, AI and automation.';
+if(q.includes('django'))return 'Django is a Python web framework for building secure and fast websites.';
+if(q.includes('react'))return 'React.js is a JavaScript library for building user interfaces.';
+if(q.includes('project'))return 'Projects: Student Management System, AI Chatbot, Notes API, Expense Tracker and Wedding Invitation Website.';
+if(q.includes('job')||q.includes('hire'))return 'Balasubramani is an immediate joiner looking for Full Stack Developer fresher roles.';
+if(q.includes('hello')||q.includes('hi'))return 'Hello! How can I help you?';
+return 'I am a small demo AI. Try asking about Python, Django, React, projects or Balasubramani.'}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();let v=document.getElementById('i').value.trim();if(!v)return;add(v,'user');document.getElementById('i').value='';setTimeout(()=>add(reply(v),'bot'),400)}
+</script></body></html>
